@@ -1,0 +1,48 @@
+name: ai-command-agent
+version: "1.0.0"
+description: >
+  An RL environment that simulates real-world user command tasks.
+  A natural language AI agent maps vague commands like "Text Arun: dinner kar le"
+  or "Order this t-shirt" into correct actions — WhatsApp, Email, Order, Search.
+  Multi-step reasoning and ambiguity handling are core challenges.
+
+tags:
+  - openenv
+  - nlp
+  - command-routing
+  - real-world
+  - multi-step
+
+author: "Hackathon Submission"
+
+tasks:
+  - name: easy_whatsapp
+    difficulty: easy
+    steps: 1
+    description: "Direct WhatsApp message with a known contact."
+
+  - name: medium_email
+    difficulty: medium
+    steps: 1
+    description: "Email manager about a meeting. Context provides email address."
+
+  - name: hard_order
+    difficulty: hard
+    steps: 2
+    description: "Order product but platform is missing. Agent must clarify first."
+
+observation_space:
+  user_input: string
+  context: object
+  history: list[string]
+
+action_space:
+  - send_whatsapp
+  - send_email
+  - order_product
+  - search_web
+  - ask_clarification
+
+reward_range: [-0.5, 1.0]
+
+entry_point: "inference.py"
